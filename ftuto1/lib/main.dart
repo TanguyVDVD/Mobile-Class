@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'my_card.dart';
 import 'my_oeschinen_card.dart';
 
 void main() {
@@ -91,7 +92,14 @@ class MyApp extends StatelessWidget {
             titleSection,
             buttonSection,
             textSection,
-            const MyOeschinenCard()
+            const MyOeschinenCard(),
+        const MyCard(title1: "Title 1"), // New code
+        const MyCard(
+          imageUri: "images/lake.jpg",
+          title1: "Oeschinen Lake Camping",
+          title2: "CH",
+          description: "Wow... Nowhere is better than this..."
+          ),
           ],
         ),
       ),
