@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'my_oeschinen_card.dart';
 
 void main() {
   runApp(const MyApp());
@@ -9,6 +10,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
 
     Widget titleSection = Container(
       padding: const EdgeInsets.all(32),
@@ -88,7 +90,8 @@ class MyApp extends StatelessWidget {
                 ),
             titleSection,
             buttonSection,
-            textSection
+            textSection,
+            const MyOeschinenCard()
           ],
         ),
       ),
