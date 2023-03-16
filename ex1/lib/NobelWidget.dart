@@ -16,19 +16,29 @@ class NobelWidget extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
+            child: Card(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    motivation,
-                  ),),
-                Text("${firstname} ${surname}"),
+                Center(
+
+                  child: Container(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(
+                      motivation,
+                      style: const TextStyle(
+                        backgroundColor: Colors.blue, color: Colors.white),
+                    ),),
+                ),
+                Text("${firstname} ${surname}",
+                style: const TextStyle( color: Colors.grey),),
+
               ],
             ),
           ),
+          ),
         ],
+
       ),
     );
   }
