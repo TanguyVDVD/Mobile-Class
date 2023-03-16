@@ -20,4 +20,4 @@ List<Property> _createProperties() {
   return [...properties1, ...properties2];
 }
 
-final defaultContacts = _createProperties();
+final defaultProperties = _createProperties();
