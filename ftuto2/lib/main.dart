@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ftuto2/contact_row.dart';
+import 'package:ftuto2/home_screen.dart';
 
 import 'contact.dart';
 
@@ -34,7 +35,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const HomeScreen(),
     );
   }
 }
