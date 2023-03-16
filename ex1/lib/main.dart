@@ -1,4 +1,6 @@
+import 'package:ex1/NobelWidget.dart';
 import 'package:flutter/material.dart';
+
 void main() {
   runApp(const HomeScreen());
 }
@@ -17,8 +19,7 @@ class HomeScreen extends StatelessWidget {
         ),
         body: Column(
           children: [
-            Text("${laureate1['motivation']}"),
-            Text("${laureate1['firstname']} ${laureate1['surname']}"),
+            NobelWidget(motivation: "${laureate1['motivation']}", surname: "TES", firstname: "sg",)
           ],
         ),
       ),
