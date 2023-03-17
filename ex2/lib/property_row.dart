@@ -35,14 +35,14 @@ class PropertyRow extends StatelessWidget {
           ],
         ),
         subtitle: Text(
-          "${property.numberRoom} bedroooms - ${property.square2}€",
+          "${property.numberRoom} bedroooms - ${property.price}€",
           style: const TextStyle(
               fontSize: 12, fontWeight: FontWeight.w400, color: Colors.orange),
         ),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(property.isRent ? Icons.star : Icons.star_border),
+            Icon(property.isRent ? Icons.star_border : Icons.star),
             Icon(property.isHouse ? Icons.house : Icons.house_outlined),
           ],
         ));
