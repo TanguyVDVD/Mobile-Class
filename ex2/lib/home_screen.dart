@@ -62,31 +62,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-class SwitchExample extends StatefulWidget {
-  const SwitchExample({super.key});
-
-  @override
-  State<SwitchExample> createState() => _SwitchExampleState();
-}
-
-class _SwitchExampleState extends State<SwitchExample> {
-  var isRent = false;
-
-  void _toggleFavorites() => setState(() => isRent = !isRent);
-
-  @override
-  Widget build(BuildContext context) {
-    return Switch(
-      // This bool value toggles the switch.
-      value: isRent,
-      activeColor: Colors.red,
-      onChanged: (bool value) {
-        // This is called when the user toggles the switch.
-        setState(() {
-          isRent = value;
-        });
-      },
-    );
-  }
-}
