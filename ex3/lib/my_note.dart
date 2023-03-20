@@ -21,3 +21,14 @@ class MyNote {
 
 
 }
+
+List<MyNote> _createNotes() {
+  final notes1 = [
+    for (var i = 0; i < 10; i++)
+      MyNote(title: "Title N° $i", text: "Text about $i")
+  ];
+
+  return [...notes1];
+}
+
+final defaultNotes = _createNotes();
