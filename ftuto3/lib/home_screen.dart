@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
-
+// home screen garde état partagé
+import 'my_form.dart';
 import 'my_square.dart';
 import 'my_switch.dart';
 
@@ -27,6 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
               color: color,
               setColor: (value) => setState(() => color = value),
             ),
+            MyForm((value) => setState(() => color = value)),
           ],
         ),
       ),
