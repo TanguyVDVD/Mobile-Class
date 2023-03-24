@@ -17,16 +17,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   late MyNote note;
 
-  List<MyNote> notes = [...defaultNotes];
+  final notes = [...defaultNotes];
 
   @override
   Widget build(BuildContext context) {
-    onPressed() {
-      setState(() {
-        defaultNotes.removeAt(indexNumber);
-      });
-    }
-    
+
     return MaterialApp(
       title: "Notes",
       home: Scaffold(

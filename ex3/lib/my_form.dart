@@ -18,6 +18,7 @@ class _MyFormState extends State<MyForm> {
   @override
   void dispose() {
     controller.dispose();
+    controller2.dispose();
     super.dispose();
   }
 
@@ -58,7 +59,6 @@ class _MyFormState extends State<MyForm> {
             onPressed: () {
               if (key.currentState!.validate()) {
                 widget.onADDNote(MyNote(title: controller.text, text: controller2.text ), );
-                //widget.onADDNote(defaultNotes.add(MyNote(title: controller.text, text: controller2.text)));
               }
             },
           )
