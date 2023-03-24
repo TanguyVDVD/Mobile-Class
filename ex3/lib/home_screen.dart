@@ -14,8 +14,10 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
 
   int indexNumber = 0;
-  //final VoidCallback onADDNote;
+
   late MyNote note;
+
+  List<MyNote> notes = [...defaultNotes];
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Expanded(
                 child: ListView.separated(
-                  itemCount: defaultNotes.length,
+                  itemCount: notes.length,
                   itemBuilder: (BuildContext context,int index){
                     return SizedBox(
                       child:
@@ -45,17 +47,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(defaultNotes[index].title),
+                              Text(notes[index].title),
                               Row(
                                 children: [
-                                  Text(defaultNotes[index].text),
+                                  Text(notes[index].text),
                                   IconButton(
                                     icon: const Icon(Icons.delete),
                                     color: Colors.black,
-                                    onPressed: () {
-                                      indexNumber = index;
-                                      onPressed();
-                                    },
+                                    onPressed: () =>
+                                      setState(() {
+                                        notes.removeAt(index);
+                                      }),
                                   ),
                                 ],
                               ),
@@ -70,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 }, ),
               ),
               MyForm(onADDNote : (note) => setState((){
-                defaultNotes.add(note);
+                notes.add(note);
               })),
             ],
           ),
