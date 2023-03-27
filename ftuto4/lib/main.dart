@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import 'view_model/click_view_model.dart';
 import 'views/first_screen.dart';
 import 'views/second_screen.dart';
+import 'package:provider/provider.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,15 +14,19 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(primarySwatch: Colors.blue),
-      initialRoute: "/first",
-      routes: {
-        "/first": (context) => const FirstScreen(),
-        "/second": (context) => const SecondScreen(),
-      },
+    return ChangeNotifierProvider<ClickViewModel>(
+      create: (context) => ClickViewModel(),
+      child: MaterialApp(
+        title: 'Flutter Demo',
+        theme: ThemeData(primarySwatch: Colors.blue),
+        initialRoute: "/first",
+        routes: {
+          "/first": (context) => const FirstScreen(),
+          "/second": (context) => const SecondScreen(),
+        },
+      ),
     );
   }
+
 
 }
