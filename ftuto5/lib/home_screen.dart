@@ -14,14 +14,14 @@ enum FetchState { loading, error, done }
 class _HomeScreenState extends State<HomeScreen> {
   var state = FetchState.loading;
   var message = "Loading…";
-  Film? film;
+  final List<Film> films = [];
 
-  Future<void> _initFilm() async {
+  Future<void> _initFilms() async {
     try {
-      var response = await Film.fetchFilm(2);
+      var response = await Film.fetchFilms();
       setState(() {
         state = FetchState.done;
-        film = response;
+        films.addAll(response);
       });
     } catch (error) {
       setState(() {
@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _initFilm();
+    _initFilms();
   }
 
   @override
@@ -44,12 +44,17 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: state != FetchState.done
-            ? Column(children: [Center(child: Text(message))])
-            : FilmRow(film: film!),
+            ? Column(children: [Expanded(child: Center(child: Text(message)))])
+            : ListView.separated(
+          itemCount: films.length,
+          itemBuilder: (context, index) => FilmRow(film: films[index]),
+          separatorBuilder: (context, index) => const Divider(),
+        ),
       ),
     );
   }
 }
+
 
 class FilmRow extends StatelessWidget {
   final Film film;
