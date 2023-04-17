@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
+
+import 'models/film.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -8,26 +11,33 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
-  String result = "";
+enum FetchState { loading, error, done }
 
-  Future<void> _initFilm() async {
-    //await Future.delayed(const Duration(seconds: 3));
-    const url = "https://sebstreb.github.io/flutter-fiche-5/ghibli-films";
+class _HomeScreenState extends State<HomeScreen> {
+
+  var state = FetchState.loading;
+  var message = "Loading…";
+  final List<Film> films = [];
+
+  Future<void> _initFilms() async {
     try {
-      setState(() => result = "Loading, please wait…"); // Uncompleted
-      await Future.delayed(const Duration(seconds: 3));
-      var response = await http.get(Uri.parse(url));
-      setState(() => result = response.body); // Completed with a value
+      var response = await Film.fetchFilms();
+      setState(() {
+        state = FetchState.done;
+        films.addAll(response);
+      });
     } catch (error) {
-      setState(() => result = error.toString()); // Completed with an error
+      setState(() {
+        state = FetchState.error;
+        message = error.toString();
+      });
     }
   }
 
   @override
   void initState() {
     super.initState();
-    _initFilm();
+    _initFilms();
   }
 
 
@@ -39,9 +49,35 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            Expanded(child: SingleChildScrollView(child: Center(child: Text(result)))),
+            Expanded(child: state != FetchState.done
+            ? Column(children: [Expanded(child: Center(child: Text(message)))])
+        :
+            ListView.separated(
+        itemCount: films.length,
+          itemBuilder: (context, index) => FilmRow(film : films[index]),
+          separatorBuilder: (context, index) => const Divider(),
+        ),)
           ],
         ),
+      ),
+    );
+  }
+}
+
+class FilmRow extends StatelessWidget {
+  final Film film;
+
+  const FilmRow({Key? key, required this.film}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      title: Text(film.title),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(film.toString()),
+        ],
       ),
     );
   }
