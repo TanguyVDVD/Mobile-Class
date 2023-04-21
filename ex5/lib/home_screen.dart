@@ -76,7 +76,11 @@ class FilmRow extends StatelessWidget {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(film.toString()),
+          Image.network(
+            film.image,
+            width: 100,
+          ),
+          Text(film.toString())
         ],
       ),
     );
