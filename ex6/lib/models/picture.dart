@@ -23,6 +23,15 @@ class Picture {
   String toString() =>
       'Picture: $title, url : $thumbnailUrl, id : $id';
 
+  static Future<void> addPicture(String title, String url) async {
+    
+    Uri urlPicture = Uri.parse(Picture.baseUrl);
+    String output = jsonEncode({
+      'title': title,
+      'thumbnailUrl': url,
+    });
+    http.post(urlPicture, body: output, headers: {'Content-type': 'application/json'});
+  }
 
   static Future<List<Picture>> fetchPictures() async {
 

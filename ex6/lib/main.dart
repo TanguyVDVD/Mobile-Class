@@ -1,4 +1,5 @@
 import 'package:ex6/view_model/picture_view_model.dart';
+import 'package:ex6/views/add_picture.dart';
 import 'package:ex6/views/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -22,7 +23,8 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
         ),
         initialRoute: "/home",
-        routes: {"/home": (context) => const HomeScreen()},
+        routes: {"/home": (context) => const HomeScreen(),
+          "/add_picture": (context) => const FormScreen(),},
       ),
     );
   }

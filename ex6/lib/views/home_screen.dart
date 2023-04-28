@@ -27,14 +27,15 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return Scaffold(
-        appBar: AppBar(title: const Text("Exercice 6")),
-        body: FutureBuilder<List<dynamic>>(
+      appBar: AppBar(title: const Text("Exercice 6")),
+      body: Center(
+        child: FutureBuilder<List<dynamic>>(
           future: Future.delayed(
               const Duration(seconds: 4), () => view.listPicture),
           builder: (context, snapshot) {
             if (snapshot.hasData) {
               final sortedPictures =
-                  sortPicturesById(snapshot.data as List<Picture>);
+              sortPicturesById(snapshot.data as List<Picture>);
               return ListView.builder(
                 itemCount: sortedPictures.length,
                 itemBuilder: (context, index) {
@@ -54,7 +55,15 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             }
           },
-        )
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.pushNamed(context, "/add_picture").then((value) => setState(() {}));
+        },
+
+        child: const Icon(Icons.image),
+      ),
     );
   }
 }
@@ -71,8 +80,12 @@ class PictureRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-              " ID : ${picture.id} - Title ${picture.title} - ${picture.thumbnailUrl}"),
-          Image.network(picture.thumbnailUrl,width: 100,)
+              " ID : ${picture.id} - Title ${picture.title} - ${picture
+                  .thumbnailUrl}"),
+          Image.network(
+            picture.thumbnailUrl,
+            width: 100,
+          )
         ],
       ),
     );
