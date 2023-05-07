@@ -20,6 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+
     final displayedContacts = [
       for (var contact in defaultContacts)
         if (!showFavorites || contact.isFavorite) contact

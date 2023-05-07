@@ -1,17 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../models/article.dart';
+import '../view_model/article_view_model.dart';
 
 class ListScreen extends StatelessWidget {
   const ListScreen({Key? key}) : super(key: key);
 
+  get viewModel => null;
+
   @override
   Widget build(BuildContext context) {
     var showRead = false; // TODO F07 get state from view model
+    final articles = Provider.of<ArticleViewModel>(
+      context,
+      listen: false,
+    );
+    viewModel.increment();
+
+    //viewModel.addInList(article);
+    /*
     var articles = [
       for (var article in defaultArticles)
         if (showRead || !article.read) article
     ]; // TODO F07 get state from view model
+
+     */
     return Scaffold(
       appBar: AppBar(
         title: const Text("Articles"),

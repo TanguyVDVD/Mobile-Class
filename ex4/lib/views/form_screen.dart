@@ -1,4 +1,8 @@
+import 'package:ex4/models/article.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../view_model/article_view_model.dart';
 
 class FormScreen extends StatefulWidget {
   const FormScreen({Key? key}) : super(key: key);
@@ -68,6 +72,12 @@ class _FormScreenState extends State<FormScreen> {
                 child: const Text("Create article"),
                 onPressed: () {
                   if (key.currentState!.validate()) {
+                    Article article = Article(title: titleController.text, author: authorController.text, content: contentController.text);
+                      final viewModel = Provider.of<ArticleViewModel>(
+                        context,
+                        listen: false,
+                      );
+                      viewModel.addInList(article);
                     // TODO F07 create article
                   }
                 },

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 class MyCard extends StatelessWidget {
   final String title1;
-  final String? title2;
+  final String? title2; // peut etre null
   final String imageUri;
   final String? description;
 
