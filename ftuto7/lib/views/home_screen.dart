@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sms/flutter_sms.dart';
+import 'package:ftuto7/location_dialog.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -38,22 +39,26 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 16),
               if (["Web", "Android", "iOS"].contains(platform))
                 ElevatedButton(
-
                   onPressed: () async {
-
                     await sendSMS(
                       message: "Test SMS",
                       recipients: ["0456555321"],
                     );
-
                   },
                   child: const Text("Send SMS"),
                 )
               else
                 const Text("Your platform doesn't allow you to send SMS…"),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => showDialog(
+                  context: context,
+                  builder: (context) => const LocationDialog(),
+                ),
+                child: const Text("Retrieve location"),
+              ),
             ],
           ),
-
         ),
       ),
     );
