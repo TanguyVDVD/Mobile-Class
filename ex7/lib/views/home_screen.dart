@@ -18,14 +18,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _LocationDialogState extends State<HomeScreen> {
-  LocationData? location;
-
-  @override
-  void initState() {
-    _getLocation().then((value) => setState(() => location = value));
-    super.initState();
-  }
-
   Future<LocationData?> _getLocation() async {
     Location location = Location();
 
@@ -86,12 +78,16 @@ class _LocationDialogState extends State<HomeScreen> {
                 child: ElevatedButton(
                   onPressed: () async {
                     if (["Web", "Android", "iOS"].contains(platform)) {
+
                       if (viewModel.SOSMessage.contains("@loc")) {
-                        viewModel.SOSMessage.replaceAll("@loc",
-                            "(lat: ${location?.latitude ?? 0.0}, lon: ${location?.longitude ?? 0.0})");
+
+                        final location = await _getLocation();
+
+                        viewModel.setMessage(viewModel.SOSMessage.replaceAll("@loc",
+                            "(lat: ${location?.latitude ?? 0.0}, lon: ${location?.longitude ?? 0.0})"));
                         await sendSMS(
                           message: viewModel.SOSMessage,
-                          recipients: viewModel.number,
+                          recipients: viewModel.numbers,
                         );
                       }
                     } else {
@@ -105,12 +101,12 @@ class _LocationDialogState extends State<HomeScreen> {
                       );
                     }
                   },
-                  child: const Text("SOS"),
                   style: ElevatedButton.styleFrom(
                     primary: Colors.red,
                     shape: const CircleBorder(),
                     padding: const EdgeInsets.all(24),
                   ),
+                  child: const Text("SOS"),
                 ),
               ),
               const SizedBox(height: 16),

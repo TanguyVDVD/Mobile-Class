@@ -5,15 +5,15 @@ import 'package:flutter/material.dart';
 
 class SOSViewModel extends ChangeNotifier {
 
-  List<String> number = [];
+  List<String> numbers = [];
 
   void addInList(String number) {
-    this.number.add(number);
+    numbers.add(number);
     notifyListeners();
   }
 
   void removeInList(int number) {
-    this.number.removeAt(number);
+    numbers.removeAt(number);
     notifyListeners();
   }
 

@@ -30,8 +30,7 @@ class _FormPopupState extends State<FormPopUp> {
       title: Column(
         children: const [
           Text('Update SOS Message'),
-          Text(
-            'Write your new SOS message. You can fill in your actual location using: @loc',
+          Text('Write your new SOS message. You can fill in your actual location using: @loc',
             style: TextStyle(
               fontSize: 12,
               color: Colors.grey,
@@ -45,19 +44,18 @@ class _FormPopupState extends State<FormPopUp> {
           labelText: 'New Message',
           hintText: viewModel.message,
         ),
-        validator: (value) =>
-        (value == null || value == '') ? 'Field can\'t be empty' : null,
       ),
       actions: [
         ElevatedButton(
           onPressed: () {
+            if (textController.text.isEmpty) textController.text= viewModel.SOSMessage;
             viewModel.setMessage(textController.text);
-            Navigator.of(context).pop();
+            Navigator.pop(context);
           },
           child: const Text('Save'),
         ),
         ElevatedButton(
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
       ],

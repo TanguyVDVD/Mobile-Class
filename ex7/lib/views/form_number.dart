@@ -13,7 +13,7 @@ class _FormPopupNumberState extends State<FormPopUpNumber> {
   @override
   Widget build(BuildContext context) {
 
-    final _controller = TextEditingController();
+    final controller = TextEditingController();
 
     final viewModel = Provider.of<SOSViewModel>(
       context,
@@ -22,7 +22,7 @@ class _FormPopupNumberState extends State<FormPopUpNumber> {
 
     @override
     void dispose() {
-      _controller.dispose();
+      controller.dispose();
       super.dispose();
     }
 
@@ -33,32 +33,32 @@ class _FormPopupNumberState extends State<FormPopUpNumber> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (int i = 0; i < viewModel.number.length; i++)
+            for (int i = 0; i < viewModel.numbers.length; i++)
               ListTile(
-                title: Text(viewModel.number.elementAt(i)),
+                title: Text(viewModel.numbers.elementAt(i)),
                 trailing: IconButton(
-                  icon: const Icon(Icons.restore_from_trash),
+                  icon: const Icon(Icons.delete_forever),
                   onPressed: () {
                     setState(() {
                       viewModel.removeInList(i);
-                      Navigator.of(context).pop();
+                      Navigator.pop(context);
                     });
                   },
                 ),
               ),
             const SizedBox(height: 16),
             TextField(
-              controller: _controller,
+              controller: controller,
               decoration: InputDecoration(
                 labelText: 'New recipient phone number',
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.add),
                   onPressed: () {
-                    final newContact = _controller.text.trim();
-                    if (newContact.isNotEmpty) {
+                    var numberNew = controller.text;
+                    if (numberNew.isNotEmpty) {
                       setState(() {
-                        viewModel.addInList(newContact);
-                        Navigator.of(context).pop();
+                        viewModel.addInList(numberNew);
+                        Navigator.pop(context);
                       });
                     }
                   },
@@ -71,9 +71,7 @@ class _FormPopupNumberState extends State<FormPopUpNumber> {
       actions: [
         ElevatedButton(
           child: const Text('Cancel'),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
+          onPressed: () => Navigator.pop(context)
         ),
       ],
     );
