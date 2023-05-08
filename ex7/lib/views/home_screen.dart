@@ -5,16 +5,51 @@ import 'package:ex7/views/form_number.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_sms/flutter_sms.dart';
+import 'package:location/location.dart';
 import 'package:provider/provider.dart';
 
 import '../view_model/sos_view_model.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
+  State<HomeScreen> createState() => _LocationDialogState();
+}
 
+class _LocationDialogState extends State<HomeScreen> {
+  LocationData? location;
+
+  @override
+  void initState() {
+    _getLocation().then((value) => setState(() => location = value));
+    super.initState();
+  }
+
+  Future<LocationData?> _getLocation() async {
+    Location location = Location();
+
+    var serviceEnabled = await location.serviceEnabled();
+    if (!serviceEnabled) {
+      serviceEnabled = await location.requestService();
+      if (!serviceEnabled) {
+        return null;
+      }
+    }
+
+    var permissionGranted = await location.hasPermission();
+    if (permissionGranted == PermissionStatus.denied) {
+      permissionGranted = await location.requestPermission();
+      if (permissionGranted != PermissionStatus.granted) {
+        return null;
+      }
+    }
+
+    return await location.getLocation();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     String platform;
 
     if (kIsWeb) {
@@ -48,23 +83,25 @@ class HomeScreen extends StatelessWidget {
               SizedBox(
                 width: 150,
                 height: 150,
-
-                child:
-                ElevatedButton(
+                child: ElevatedButton(
                   onPressed: () async {
                     if (["Web", "Android", "iOS"].contains(platform)) {
-                      await sendSMS(
-                      message: viewModel.SOSMessage,
-                      recipients: viewModel.number,
-                      );
+                      if (viewModel.SOSMessage.contains("@loc")) {
+                        viewModel.SOSMessage.replaceAll("@loc",
+                            "(lat: ${location?.latitude ?? 0.0}, lon: ${location?.longitude ?? 0.0})");
+                        await sendSMS(
+                          message: viewModel.SOSMessage,
+                          recipients: viewModel.number,
+                        );
+                      }
                     } else {
                       showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return const AlertDialog(
-                            title : Text("Your platform doesn't allow you to send SMS…")
-                        );
-                      },
+                        context: context,
+                        builder: (BuildContext context) {
+                          return const AlertDialog(
+                              title: Text(
+                                  "Your platform doesn't allow you to send SMS…"));
+                        },
                       );
                     }
                   },
@@ -77,15 +114,15 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) => const FormPopUp(),
-                    );
-                  },
-                  child: const Text("Change SOS message"),
-                ),
+              ElevatedButton(
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => const FormPopUp(),
+                  );
+                },
+                child: const Text("Change SOS message"),
+              ),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: () {
@@ -102,5 +139,4 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
-
 }
